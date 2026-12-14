@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.swiftsport.obd'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.swiftsport.obd'
+        minSdk 21
+        targetSdk 34          // 34 keeps the classic (non edge-to-edge) window layout
+        versionCode 1
+        versionName '1.0'
+    }
+
+    flavorDimensions 'form'
+    productFlavors {
+        phone {
+            dimension 'form'
+            resValue 'string', 'app_name', 'Swift Sport OBD'
+            manifestPlaceholders = [orient: 'unspecified']
+        }
+        tablet {   // car head unit / tablet: landscape, side navigation, big gauges; installs next to the phone build
+            dimension 'form'
+            applicationIdSuffix '.tablet'
+            resValue 'string', 'app_name', 'Swift Sport OBD Tablet'
+            manifestPlaceholders = [orient: 'sensorLandscape']
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug   // sideload-ready; swap for your own keystore to publish
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+// no third-party dependencies on purpose: the whole UI is bundled web assets in a WebView

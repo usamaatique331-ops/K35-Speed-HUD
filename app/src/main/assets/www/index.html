@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="color-scheme" content="dark">
+<title>Swift Sport OBD</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/cockpit.css">
+</head>
+<body>
+<header id="top">
+  <img class="logo" src="img/logo.svg" alt="Swift Sport">
+  <div class="spacer"></div>
+  <div id="vchip" class="chip hide" title="Battery voltage"></div>
+  <button id="mil" class="chip mil" title="Check engine light">
+    <svg viewBox="0 0 24 24"><path d="M3 10h2l1-3h6v2h3V7h2v3h2v6h-2l-1 2H9l-2-2H3z"/></svg><span>--</span>
+  </button>
+  <button id="conn" class="chip conn off">Disconnected</button>
+</header>
+<div id="banner" class="banner hide"></div>
+<main id="main"></main>
+<nav id="nav"></nav>
+<div id="cockpit"></div>
+<div id="sheet" class="sheet hide"></div>
+<div id="modal" class="modal hide"></div>
+<script src="flavor.js"></script>
+<script src="js/pids.js"></script>
+<script src="js/dtc.js"></script>
+<script src="js/elm.js"></script>
+<script src="js/transport.js"></script>
+<script src="js/cockpit.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
